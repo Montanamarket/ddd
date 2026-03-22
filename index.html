@@ -1,0 +1,41 @@
+<form id="orderForm">
+  <label>رقم الجوال:</label>
+  <input type="text" id="phone" required><br>
+
+  <label>الإيميل:</label>
+  <input type="email" id="email" required><br>
+
+  <label>نوع الطلبية:</label>
+  <select id="orderType" required>
+    <option value="حساب Steam">حساب Steam</option>
+    <option value="لعبة">لعبة</option>
+  </select><br>
+
+  <button type="submit">إرسال الطلب</button>
+</form>
+
+<script>
+const webhookURL = "رابط_الويبهوك_الخاص_بك";
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const phone = document.getElementById("phone").value;
+    const email = document.getElementById("email").value;
+    const orderType = document.getElementById("orderType").value;
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `طلب جديد!\nرقم الجوال: ${phone}\nالإيميل: ${email}\nنوع الطلبية: ${orderType}`
+        })
+    }).then(() => {
+        alert("تم إرسال الطلب بنجاح!");
+        document.getElementById("orderForm").reset();
+    }).catch(err => {
+        alert("حدث خطأ، حاول مرة أخرى.");
+        console.error(err);
+    });
+});
+</script>
